@@ -1,0 +1,306 @@
+* { box-sizing: border-box; }
+html { background: #fff; }
+body, h1, h2, p { margin: 0; }
+body { color: #000; }
+img { display: block; }
+a { color: inherit; }
+button { color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #07518d; outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+/* Match the original 1440 × 900 crop. Cover taller windows without stretching circles. */
+.dots {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: white;
+}
+.pattern {
+  position: absolute;
+  top: 50%;
+  top: 50lvh;
+  left: 50%;
+  width: max(100%, 160vh);
+  width: max(100%, 160lvh);
+  aspect-ratio: 1440 / 900;
+  transform: translate(-50%, -50%);
+}
+.pattern img { position: absolute; width: 101.677%; }
+.pattern .wide { width: 102.284%; }
+.mirror { transform: scaleX(-1); }
+
+main {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: max(64px, 10.555556vw);
+}
+.cover, .about, .profile, .contact {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 900;
+  overflow: clip;
+  background: #fff8db;
+  --unit: calc(100cqw / 1440);
+}
+.flowers { width: 101.2258%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.language {
+  position: absolute;
+  top: 1.4%;
+  width: 5.5%;
+  min-height: 34px;
+  height: 8%;
+  border-radius: 4px;
+}
+.language:hover { background: #ffffff36; }
+.en-link { right: .5%; }
+.jp-link { right: 6.8%; }
+@media (max-width: 600px) {
+  .language { top: 0; width: 8%; }
+}
+/* The original cover also has raster lettering under the three SVG links. */
+.cover nav::before {
+  content: "";
+  position: absolute;
+  inset: 69% 68% 7% 4%;
+  background: #fff8db;
+}
+.cover nav a {
+  position: absolute;
+  left: 5.20833%;
+  transform: translateY(-50%);
+  padding-block: 0.78%;
+}
+.cover nav img, .thought h2 img { width: 100%; }
+.cover nav a[href="#about"] { top: 73.44444%; width: 18.40278%; }
+.cover nav a[href="#work"] { top: 81.44444%; width: 14.44444%; }
+.cover nav a[href="#connect"] { top: 89.22222%; left: 5.27778%; width: 25.55556%; }
+
+.about { aspect-ratio: auto; }
+.about-scene {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 1440px);
+  width: min(100%, 1440px, max(600px, 160svh));
+  margin-inline: auto;
+  aspect-ratio: 1440 / 900;
+}
+.thought {
+  position: absolute;
+  left: 5.55556%;
+  top: 5.964%;
+  width: 57.8882%;
+  aspect-ratio: 833.59 / 780.68;
+}
+.cloud { position: absolute; width: 100%; }
+.mission, .vision, .mission-text, .vision-text, .story, .dream-toggle {
+  position: absolute;
+  left: 14.37%;
+}
+.mission { width: 36.35%; top: 33.35%; }
+.vision { width: 29.63%; top: 53.97%; }
+.mission-text, .vision-text {
+  font-size: calc(33 * var(--unit));
+  font-weight: 500;
+  line-height: calc(65 * var(--unit));
+  white-space: nowrap;
+}
+.mission-text { top: 41.29%; }
+.vision-text { top: 62.04%; }
+.dream-toggle {
+  top: 74.72%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-decoration-thickness: 0.05em;
+  font-size: calc(28 * var(--unit));
+  line-height: calc(40 * var(--unit));
+}
+#dream .dream-toggle { top: 78.87%; }
+.story {
+  width: 80%;
+  left: 10%;
+  top: 22.63%;
+  font-size: calc(20 * var(--unit));
+  line-height: 2;
+  text-align: center;
+  white-space: nowrap;
+}
+.story strong { color: #92cc93; }
+.story b { font-weight: 500; }
+.sleeping { position: absolute; inset: 0; pointer-events: none; }
+.sleeping img { position: absolute; }
+.child { width: 29.2575%; height: 26.3317%; right: 5.55556%; top: 66.3744%; object-fit: cover; }
+.trail { left: 75.595%; top: 28.31%; width: 12.0033%; transform: translate(-50%, -50%) rotate(4.78deg) skewX(1.18deg); }
+.rocket { left: 87.87%; top: 14.849%; width: 9.571%; transform: translate(-50%, -50%) rotate(52.35deg); }
+.bubble-big { left: 69.835%; top: 49.335%; width: 6.003%; transform: translate(-50%, -50%) rotate(20.86deg) skewX(4.86deg); }
+.bubble-small { width: 4.463%; left: 73.18%; top: 55.84%; }
+.zzz { transform: translate(-50%, -50%) rotate(34.82deg) skewX(7.19deg); }
+.big { width: 2.6736%; left: 89.03%; top: 54.645%; }
+.medium { width: 2.0052%; left: 92.085%; top: 60.145%; }
+.small { width: 1.3368%; left: 93.695%; top: 65.765%; }
+
+@media (max-width: 880px) {
+  .cover nav a { padding-block: 1.25%; padding-right: 3%; box-sizing: content-box; }
+  .dream-toggle { padding: .25em; margin-top: -.25em; }
+}
+@media (max-width: 540px) {
+  .cover nav a[href="#about"] { width: 23%; top: 71%; }
+  .cover nav a[href="#work"] { width: 18%; top: 81%; }
+  .cover nav a[href="#connect"] { width: 32%; top: 91%; }
+  .mission { top: 26%; }
+  .vision { top: 49%; }
+  .mission-text, .vision-text {
+    font-size: max(10px, 2.4cqw);
+    width: 74%;
+    white-space: normal;
+    line-height: 1.34;
+    text-wrap: balance;
+  }
+  .mission-text { top: 34%; }
+  .vision-text { top: 57%; }
+  .dream-toggle { top: 76%; font-size: max(11px, 2.5cqw); padding: .65em; margin-top: -.65em; line-height: 1.2; }
+}
+@media (max-width: 700px) {
+  .about-scene:has(#dream:not([hidden])) { aspect-ratio: auto; padding-block: 3%; }
+  .thought:has(#dream:not([hidden])) { position: relative; left: auto; width: 96%; margin: auto; }
+  .thought:has(#dream:not([hidden])) + .sleeping { display: none; }
+  .story {
+    inset: 17% 16% 25%;
+    width: auto;
+    overflow-y: auto;
+    white-space: normal;
+    font-size: clamp(.875rem, 3.4cqw, 1rem);
+    line-height: 1.65;
+    text-align: left;
+  }
+  .story br { display: none; }
+  .story p + p { margin-top: .65em; }
+  #dream .dream-toggle { top: 79%; font-size: .9375rem; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .principles, #dream { animation: dissolve .4s cubic-bezier(0, 0, 1, .26344); }
+  @keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
+}
+
+.profile, .contact { font-size: calc(24 * var(--unit)); line-height: 2; }
+.profile h2, .signature, .reading, .bio, .portrait { position: absolute; left: 8.3083%; }
+.profile h2 { top: 11.55%; left: 8.58%; width: 23.696%; }
+.profile h2 img, .signature img:first-child { width: 100%; }
+.signature { width: 23.9983%; top: 28.448%; }
+.signature img + img { position: absolute; left: 4.295%; top: 9.87%; width: 92.023%; }
+.reading { top: 38.34%; }
+.reading b { position: absolute; left: calc(215.25 * var(--unit)); white-space: nowrap; font-weight: 500; }
+.bio { top: 44.62%; white-space: nowrap; }
+.portrait {
+  top: 11.305%;
+  left: 61.241%;
+  width: 30.403%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  mask: url("assets/imgImg28601.svg") 100% 10% / 96.164% 96.164% no-repeat;
+}
+
+.contact { aspect-ratio: auto; }
+.contact-info { position: relative; height: calc(618.68 * var(--unit)); }
+.contact-info h2 { position: absolute; top: 16%; left: 6.986%; width: 23.264%; }
+.contact-info h2 img, .social a > img:first-child, .speech img { width: 100%; }
+.mail, .social { position: absolute; left: 6.874%; display: flex; align-items: center; }
+.mail { top: 43.037%; gap: calc(26.898 * var(--unit)); text-underline-offset: .12em; }
+.mail img { width: calc(47.952 * var(--unit)); }
+.social { top: 70.839%; gap: calc(19 * var(--unit)); }
+.social a {
+  position: relative;
+  width: calc(125.067 * var(--unit));
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.social a:last-child { margin-left: calc(4 * var(--unit)); }
+.social .camera { position: absolute; width: 61.5%; }
+.social span { position: absolute; font-size: calc(96 * var(--unit)); line-height: 1; }
+.contact-photo {
+  position: absolute;
+  width: 21.283%;
+  height: 88.064%;
+  object-fit: cover;
+  left: 74.031%;
+  top: 24.45%;
+}
+.speech { position: absolute; width: 31.693%; left: 42.47%; top: 10.52%; }
+.speech span {
+  position: absolute;
+  top: 50%;
+  left: 47.8%;
+  transform: translate(-50%, -50%);
+  font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.contact footer {
+  position: relative;
+  overflow: hidden;
+  height: calc(778.32 * var(--unit));
+  background: #231815;
+}
+.contact footer::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12.63%;
+  background: linear-gradient(#fff8eb, #231815 56.25%);
+  pointer-events: none;
+}
+.town { position: absolute; inset: 7.506% 0 auto; height: 92.637%; overflow: hidden; }
+.town img { position: absolute; width: 105.36%; height: 110.3%; left: -2.7%; top: -5.01%; }
+.contact footer > img, .back-top { position: absolute; }
+.logo-detail { left: 16.28%; top: 33.074%; width: 12.389%; }
+.logo { left: 5.703%; top: 31.695%; width: 40.146%; }
+.subtitle { left: 9.303%; top: 49.066%; width: 36.48%; }
+.back-top { left: 27.266%; top: 55.34%; width: 18.162%; }
+.back-top img { width: 100%; }
+.back-top::before { content: ""; position: absolute; inset: -12px -4px; }
+.credit { left: 65.075%; top: 82.695%; width: 30.248%; }
+main > [tabindex="-1"]:focus { outline: 0; }
+
+@media (max-width: 880px) {
+  .profile { padding: 8% 7% 10%; aspect-ratio: auto; font-size: 1rem; }
+  .profile h2, .signature, .reading, .reading b, .bio { position: static; }
+  .profile h2 { width: 36%; margin-bottom: 9%; }
+  .signature { position: relative; left: auto; width: 43%; }
+  .portrait { width: 34%; left: auto; right: 7%; top: 7cqw; }
+  .reading { margin: 2% 0 6%; line-height: 1.7; }
+  .reading b { display: block; }
+  .bio { white-space: normal; line-height: 1.9; }
+  .bio br { display: none; }
+  .contact-info { height: max(380px, 66cqw); font-size: clamp(.9375rem, 2.6cqw, 1.25rem); }
+  .contact-info h2 { width: 33%; top: 13%; }
+  .mail { top: 38%; gap: .6em; }
+  .mail img { width: 2em; }
+  .social { top: 65%; gap: 2.2cqw; }
+  .social a { width: 11cqw; }
+  .social span { font-size: 8.5cqw; }
+  .contact-photo { width: 30%; height: auto; top: auto; bottom: -9%; left: 68%; }
+  .speech { width: 47%; top: 3%; left: 48%; font-size: 2.4cqw; }
+  .back-top { width: 26%; left: 19.5%; }
+}
+@media (max-width: 540px) {
+  .contact-info { height: calc(230px + 45cqw); }
+  .contact-info h2 { top: 9%; width: 45%; }
+  .mail { top: 23%; }
+  .social { top: 39%; gap: 3cqw; }
+  .social a { width: 14cqw; }
+  .social span { font-size: 10.5cqw; }
+  .contact-photo { width: 39%; bottom: -10%; left: 60%; }
+  .speech { top: 64%; width: 57%; left: 4%; font-size: 3cqw; }
+  .back-top { width: 32%; left: 13.5%; }
+}

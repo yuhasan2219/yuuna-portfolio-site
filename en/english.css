@@ -1,0 +1,95 @@
+/* The illustrated headings, name and photographs are shared by both languages. */
+.mission-text, .vision-text { font-size: calc(30 * var(--unit)); }
+.story {
+  width: 72%;
+  left: 14%;
+  top: 21.8%;
+  white-space: normal;
+  font-size: calc(21.5 * var(--unit));
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+.story p + p { margin-top: .46em; }
+.story b { font-weight: 700; }
+.bio {
+  width: 47%;
+  white-space: normal;
+  font-size: calc(23 * var(--unit));
+  line-height: 1.55;
+}
+.bio p + p { margin-top: .7em; }
+.back-top {
+  color: #fff8eb;
+  font-weight: 500;
+  font-size: calc(24 * var(--unit));
+  letter-spacing: .065em;
+  line-height: 1.35;
+  text-underline-offset: .16em;
+  text-align: right;
+}
+.credit {
+  position: absolute;
+  color: #fff8eb;
+  -webkit-text-stroke: .035em #231815;
+  font-size: calc(39 * var(--unit));
+  line-height: 1.1;
+  text-align: right;
+  letter-spacing: .06em;
+  font-weight: 700;
+}
+
+/* Keep the original folded-paper artwork. English titles sit above its printed text. */
+.gallery-wall [data-category] {
+  color: #41586e;
+  text-decoration: none;
+  container-type: inline-size;
+}
+@media (max-width: 900px) {
+  .gallery-wall [data-category] { position: relative; }
+}
+.gallery-wall [data-category="design"] { color: #62466a; }
+.gallery-wall [data-category="playground"] { color: #33533d; }
+.gallery-wall [data-category]::before {
+  content: "";
+  position: absolute;
+  inset: 6% 5.8% 22% 6%;
+  background: radial-gradient(ellipse at 62% 27%, #ededed 5%, #e6e6e6 54%, #d3d3d3 86%, #b5b5b5);
+  mask-image: linear-gradient(transparent, black 6%, black 85%, transparent),
+              linear-gradient(90deg, transparent, black 5%, black 96%, transparent);
+  mask-composite: intersect;
+}
+.card-info, .card-title { position: absolute; }
+.card-info {
+  top: 11%;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.35cqw;
+  line-height: 1.5;
+}
+.card-title {
+  top: 50%;
+  left: 12%;
+  width: 76%;
+  transform: translateY(-50%);
+  font-size: 6.65cqw;
+  text-align: center;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 880px) {
+  .bio { width: auto; font-size: 1rem; }
+  .back-top { font-size: 2.6cqw; }
+  .credit { font-size: 3.6cqw; }
+}
+@media (max-width: 700px) {
+  .story { inset: 17% 16% 25%; font-size: clamp(.875rem, 3.4cqw, 1rem); line-height: 1.55; width: auto; }
+  .back-top { font-size: 2.9cqw; }
+}
+@media (max-width: 540px) {
+  .mission { top: 22%; }
+  .mission-text { top: 30%; }
+  .mission-text, .vision-text { font-size: max(10px, 2.2cqw); }
+}

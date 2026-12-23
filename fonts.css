@@ -1,0 +1,20 @@
+/* Use A1 Gothic from the viewer's device when available. */
+@font-face {
+  font-family: YuunaA1;
+  src: local("PA1GothicStdN-Regular"), local("A P-OTF A1Gothic StdN R");
+  font-weight: 400;
+}
+@font-face {
+  font-family: YuunaA1;
+  src: local("PA1GothicStdN-Medium"), local("A P-OTF A1Gothic StdN M");
+  font-weight: 500;
+}
+@font-face {
+  font-family: YuunaA1;
+  src: local("PA1GothicStdN-Bold"), local("A P-OTF A1Gothic StdN B");
+  font-weight: 700;
+}
+body {
+  font-family: YuunaA1, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+button { font-family: inherit; }

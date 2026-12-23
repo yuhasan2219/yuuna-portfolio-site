@@ -1,0 +1,255 @@
+.gallery {
+  --unit: calc(100cqw / 1440);
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff8db;
+  padding-bottom: calc(93.233 * var(--unit));
+  overflow: clip;
+}
+
+.gallery-header {
+  position: relative;
+  height: calc(416.73 * var(--unit));
+}
+
+.gallery .gallery-art {
+  position: absolute;
+  left: calc(var(--x) * var(--unit));
+  top: calc(var(--y) * var(--unit));
+  width: calc(var(--w) * var(--unit));
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg)) skewX(var(--skew, 0deg));
+  pointer-events: none;
+  user-select: none;
+}
+
+.gallery .gallery-art[src$=".png"] {
+  height: calc(var(--h) * var(--unit));
+  object-fit: cover;
+}
+
+.gallery #work-heading {
+  position: absolute;
+  top: calc(288.57 * var(--unit));
+  left: calc(520.545 * var(--unit));
+  width: calc(357 * var(--unit));
+  margin: 0;
+}
+
+.gallery #work-heading img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-filters {
+  display: grid;
+  margin-left: calc(158.545 * var(--unit));
+  grid-template-columns: 115fr 409fr 270fr 287fr;
+  width: calc(1081 * var(--unit));
+  margin-bottom: calc(95.49 * var(--unit));
+}
+
+.gallery-filters button {
+  box-sizing: border-box;
+  height: calc(58 * var(--unit));
+  padding: 0;
+  color: #000;
+  background: var(--tint);
+  border: calc(3 * var(--unit)) solid var(--stroke);
+  border-radius: calc(12 * var(--unit));
+  font: inherit;
+  font-size: calc(24 * var(--unit));
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.gallery-filters [data-filter="all"] {
+  background: white;
+  border: 1px solid #636363;
+}
+
+.gallery-filters [data-filter="entrepreneurship"] {
+  --tint: #a0ccff4d;
+  --stroke: #a0ccff;
+}
+
+.gallery-filters [data-filter="design"] {
+  --tint: #f6ccff4d;
+  --stroke: #f6ccff;
+}
+
+.gallery-filters [data-filter="playground"] {
+  --tint: #92cc934d;
+  --stroke: #92cc93;
+}
+
+.gallery-filters [aria-pressed="true"]:not([data-filter="all"]) {
+  background: var(--stroke);
+}
+
+.gallery-filters button:focus-visible,
+.gallery-wall a:focus-visible {
+  outline: 3px solid #231815;
+  outline-offset: -3px;
+  z-index: 30;
+}
+
+.gallery-wall {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.gallery-wall [data-category] {
+  aspect-ratio: 651 / 763;
+}
+
+.category-nav, .play-heart {
+  display: none;
+}
+
+.gallery-wall [data-category] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-wall .gallery-art {
+  z-index: 25;
+  top: calc(var(--y) / 1123.547 * 100%);
+}
+
+/* The original collage has slightly overlapping thumbnails and irregular edges. */
+@media (min-width: 901px) {
+  .gallery-filters [data-filter="entrepreneurship"] {
+    margin-left: calc(23 * var(--unit));
+  }
+
+  .gallery-filters [data-filter="design"] {
+    margin-left: calc(19 * var(--unit));
+  }
+
+  .gallery-filters [data-filter="playground"] {
+    margin-left: calc(36 * var(--unit));
+  }
+
+  .gallery-wall {
+    height: calc(1123.547 * var(--unit));
+  }
+
+  .gallery-wall [data-category] {
+    position: absolute;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    width: calc(var(--w) * var(--unit));
+    height: calc(var(--h) * var(--unit));
+    z-index: var(--layer);
+  }
+
+  .gallery-wall a[data-category]:focus-visible {
+    z-index: 30;
+    opacity: 1;
+  }
+
+  .gallery-wall .faded { opacity: .4; }
+  .gallery-wall a.faded:hover { opacity: 1; }
+  .gallery.is-filtered .gallery-header {
+    background: linear-gradient(#fff8eb 27.08%, #fff8db 27.08%);
+  }
+  .is-filtered .category-nav {
+    position: absolute;
+    z-index: 1;
+    left: 57.222%;
+    top: calc(17 * var(--unit));
+    display: grid;
+    grid-template-columns: 124fr 124fr 222fr;
+    gap: calc(15 * var(--unit));
+    width: calc(547 * var(--unit));
+    padding: calc(9 * var(--unit)) calc(18 * var(--unit)) calc(8 * var(--unit)) calc(23 * var(--unit));
+    border: calc(3 * var(--unit)) solid #fff8db;
+    border-radius: calc(40 * var(--unit));
+    background: white;
+    font-size: calc(24 * var(--unit));
+  }
+  .category-nav a {
+    display: grid;
+    place-items: center;
+    height: calc(60 * var(--unit));
+    border-radius: calc(40 * var(--unit));
+    text-decoration: none;
+  }
+  .category-nav a:first-child { background: #a0ccff4d; }
+  .category-nav a:nth-child(2) { background: #f6ccff4d; }
+  .category-nav a:last-child { background: #92cc934d; }
+  .category-nav a:hover { text-decoration: underline; }
+  .is-filtered #work-heading { left: 37.537%; top: calc(300.5 * var(--unit)); }
+  .is-filtered .gallery-art[src$="/imgVector1.svg"] {
+    content: url("assets/filterStar.svg");
+    left: calc(36.5 * var(--unit));
+    top: calc(132 * var(--unit));
+    width: calc(127 * var(--unit));
+  }
+  .is-filtered .gallery-art[src$="/img14.svg"] {
+    content: url("assets/filterPink.svg");
+    left: calc(1017.83 * var(--unit));
+  }
+  .is-filtered .gallery-art[src$="/img15.svg"] {
+    content: url("assets/filterRocket.svg");
+    left: calc(173.206 * var(--unit));
+    top: calc(275.572 * var(--unit));
+  }
+  .is-filtered .gallery-art[src$="/img21.png"] {
+    left: calc(1206.57 * var(--unit));
+    top: calc(267.63 * var(--unit));
+  }
+  .is-filtered .gallery-art[src$="/imgVector2.svg"] {
+    content: url("assets/filterLeaf.svg");
+    top: calc(-21 * var(--unit));
+  }
+  .gallery[data-selection="playground"] .play-heart { display: block; }
+  .gallery[data-selection="playground"] .gallery-art[src$="/img25.svg"] {
+    left: calc(1375 * var(--unit));
+    top: calc(819 * var(--unit));
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery-wall .faded { display: none; }
+  .gallery-wall .gallery-art { left: calc(round(nearest, var(--x) / 1440 * 3, 1) * 100% / 3); }
+  .gallery-wall .gallery-art[src$="/img27.svg"] { left: 94%; top: 0; }
+  .gallery-filters {
+    width: 94%;
+    margin-inline: auto;
+    gap: 1.5cqw;
+  }
+
+  .gallery-filters button {
+    font-size: 1rem;
+    height: 44px;
+    border-radius: 8px;
+  }
+
+  .gallery-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .gallery-wall .gallery-art { left: calc(round(nearest, var(--x) / 1440 * 2, 1) * 50%); }
+  .gallery-filters {
+    grid-template-columns: 2fr 3fr;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-filters button {
+    font-size: 0.9375rem;
+    border-width: 1.5px;
+  }
+
+  .gallery-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
